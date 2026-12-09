@@ -1,0 +1,163 @@
+{
+  "_note": "剧情探索数据。items 按推进顺序排列（界面用 ▼ 连接）；kind=branch 的条目可「选择前往」并触发 sceneId 对应的对话。scenes 的 nodeId 指向 nodes.json。文案为按原作风格自拟。",
+  "items": [
+    {
+      "id": "i1",
+      "kind": "clue",
+      "text": "新城区大街的雨里，有人落下了一枚徽记。"
+    },
+    {
+      "id": "i2",
+      "kind": "branch",
+      "text": "选择前往 沃罗西尼大饭店",
+      "targetNodeId": "hotel",
+      "sceneId": "sc-hotel"
+    },
+    {
+      "id": "i3",
+      "kind": "clue",
+      "text": "服务生说，顶层套房的客人从不出门，只订当天的报纸。"
+    },
+    {
+      "id": "i4",
+      "kind": "branch",
+      "text": "选择前往 咖啡店",
+      "targetNodeId": "cafe",
+      "sceneId": "sc-cafe"
+    },
+    {
+      "id": "i5",
+      "kind": "clue",
+      "text": "咖啡杯底压着一张字条：账簿在洗车店。"
+    },
+    {
+      "id": "i6",
+      "kind": "branch",
+      "text": "选择前往 洗车店",
+      "targetNodeId": "auto",
+      "sceneId": "sc-auto"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "sc-hotel",
+      "title": "沃罗西尼大饭店 · 大堂",
+      "nodeId": "hotel",
+      "lines": [
+        {
+          "id": "l1",
+          "side": "npc",
+          "speaker": "服务生",
+          "tint": "#3d5a80",
+          "text": "客人，我们打烊了。顶层那位客人交代过，今晚不见任何人。"
+        },
+        {
+          "id": "l2",
+          "side": "me",
+          "speaker": "你",
+          "tint": "#c8102e",
+          "text": "那就告诉我，他订的是哪一天的报纸。"
+        },
+        {
+          "id": "l3",
+          "side": "npc",
+          "speaker": "服务生",
+          "tint": "#3d5a80",
+          "text": "……今天。连着十七天，都是今天。"
+        }
+      ],
+      "choices": [
+        { "label": "追问报纸上的内容", "nextSceneId": "sc-hotel-2" },
+        { "label": "先离开" }
+      ]
+    },
+    {
+      "id": "sc-hotel-2",
+      "title": "沃罗西尼大饭店 · 走廊",
+      "nodeId": "hotel",
+      "lines": [
+        {
+          "id": "l1",
+          "side": "npc",
+          "speaker": "服务生",
+          "tint": "#3d5a80",
+          "text": "同一版，同一栏。栏里只登了一句话：『账簿尚未结清。』"
+        },
+        {
+          "id": "l2",
+          "side": "me",
+          "speaker": "你",
+          "tint": "#c8102e",
+          "text": "知道了。咖啡店还开着吗？"
+        },
+        {
+          "id": "l3",
+          "side": "npc",
+          "speaker": "服务生",
+          "tint": "#3d5a80",
+          "text": "开到雨停。不过按这个天气算，您得抓紧。"
+        }
+      ]
+    },
+    {
+      "id": "sc-cafe",
+      "title": "咖啡店 · 吧台",
+      "nodeId": "cafe",
+      "lines": [
+        {
+          "id": "l1",
+          "side": "npc",
+          "speaker": "老板",
+          "tint": "#6b4f3a",
+          "text": "本店不赊账，也不问名字。您要哪一种？"
+        },
+        {
+          "id": "l2",
+          "side": "me",
+          "speaker": "你",
+          "tint": "#c8102e",
+          "text": "最苦的那一种。苦到能把字条压住的那种。"
+        },
+        {
+          "id": "l3",
+          "side": "npc",
+          "speaker": "老板",
+          "tint": "#6b4f3a",
+          "text": "……杯底自己看。看完把它烧掉，别让我知道。"
+        }
+      ]
+    },
+    {
+      "id": "sc-auto",
+      "title": "洗车店 · 后间",
+      "nodeId": "auto",
+      "lines": [
+        {
+          "id": "l1",
+          "side": "npc",
+          "speaker": "洗车工",
+          "tint": "#2f6f6a",
+          "text": "水声大点好，大点就听不见外面的人说什么。"
+        },
+        {
+          "id": "l2",
+          "side": "me",
+          "speaker": "你",
+          "tint": "#c8102e",
+          "text": "账簿在哪儿？"
+        },
+        {
+          "id": "l3",
+          "side": "npc",
+          "speaker": "洗车工",
+          "tint": "#2f6f6a",
+          "text": "不在我这儿。它只在一个地方——您得先决定，要不要把它翻开。"
+        }
+      ],
+      "choices": [
+        { "label": "翻开账簿" },
+        { "label": "再想想" }
+      ]
+    }
+  ]
+}

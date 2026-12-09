@@ -1,0 +1,437 @@
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    background: var(--bg-0);
+    color: var(--text-1);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    /* 移动端：禁掉双击缩放与长按选中，交给地图自己的手势 */
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* ============================================================
+   面板骨架
+   位置规则全部由根元素的 data-layout 决定（见 lib/viewport.ts）：
+     desktop    左右侧栏，地图居中到剩余区域
+     stack      列表在顶部、详情在底部
+     landscape  横屏矮屏：回到侧栏但收窄
+   组件只负责内容和进出动画，不写断点。
+   ============================================================ */
+
+:root {
+  /* 安全区：刘海 / Home 条 */
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+
+  /* 面板尺寸 */
+  --nav-h: 64px; /* 左上导航占位 */
+  --action-h: 73px; /* 底部操作条 */
+  --list-w: 360px;
+  --detail-w: 400px;
+}
+
+[data-layout='desktop'][data-wide='true'] {
+  --list-w: 420px;
+  --detail-w: 460px;
+}
+
+/* 1024–1339：侧栏收窄，别把地图挤没了（1024 时默认宽度只剩 264px 给地图） */
+@media (min-width: 1024px) and (max-width: 1339px) {
+  [data-layout='desktop'] {
+    --list-w: 300px;
+    --detail-w: 344px;
+  }
+}
+
+[data-layout='landscape'] {
+  --nav-h: 60px;
+  --action-h: 73px;
+  --list-w: 232px;
+  --detail-w: 272px;
+}
+
+/* 窄屏堆叠：导航折成两行，占位变高 */
+@media (max-width: 639px) {
+  [data-layout='stack'] {
+    --nav-h: 104px;
+  }
+}
+
+.pane-list,
+.pane-detail,
+.pane-action {
+  position: absolute;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+  background: rgba(8, 10, 13, 0.9);
+}
+
+.pane-list {
+  top: calc(var(--nav-h) + var(--safe-t));
+  bottom: 0;
+  left: var(--safe-l);
+  width: var(--list-w);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pane-detail {
+  top: calc(var(--nav-h) - 8px + var(--safe-t));
+  right: var(--safe-r);
+  bottom: calc(var(--action-h) + var(--safe-b));
+  width: var(--detail-w);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(8, 10, 13, 0.92);
+}
+
+.pane-action {
+  right: var(--safe-r);
+  bottom: 0;
+  width: var(--detail-w);
+  /* 注意：本段是不分层 CSS，会盖掉 Tailwind 的 py-3，所以下内边距要自己算上安全区 */
+  padding-bottom: calc(0.75rem + var(--safe-b));
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(8, 10, 13, 0.95);
+}
+
+/* ---- 横屏矮屏：侧栏收窄，标题区压缩 ---- */
+[data-layout='landscape'] .pane-list {
+  bottom: 0;
+}
+
+/* ---- 堆叠：列表变顶部横向条带，详情变底部面板 ---- */
+[data-layout='stack'] .pane-list {
+  right: var(--safe-r);
+  bottom: auto;
+  width: auto;
+  max-height: 34vh;
+  border-right: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+[data-layout='stack'] .pane-detail {
+  top: auto;
+  right: var(--safe-r);
+  left: var(--safe-l);
+  width: auto;
+  max-height: 38vh;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 0;
+}
+
+[data-layout='stack'] .pane-action {
+  right: var(--safe-r);
+  left: var(--safe-l);
+  width: auto;
+  border-left: 0;
+}
+
+/* 堆叠布局下，列表项横排（关卡列表） */
+[data-layout='stack'] .pane-list-rows {
+  display: flex;
+  flex: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+[data-layout='stack'] .pane-list-rows {
+  scroll-snap-type: x proximity;
+}
+
+[data-layout='stack'] .pane-list-rows > li {
+  width: 15rem;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+}
+
+/* 堆叠布局下，线索列表保持纵向、只限高（内容有先后顺序，横排读不出来） */
+[data-layout='stack'] .pane-list-scroll {
+  max-height: 30vh;
+}
+
+/* 详情面板的折叠把手：桌面端不需要，窄屏才出现 */
+.pane-detail-handle {
+  display: flex;
+}
+
+[data-layout='desktop'] .pane-detail-handle {
+  display: none;
+}
+
+/* 折叠后只剩把手 */
+.pane-detail[data-collapsed='true'] .pane-detail-body {
+  display: none;
+}
+
+/* 左下角锚定的浮层（地点说明 / 再次回顾 / 剧情层的头像与物品钮） */
+.pane-corner {
+  position: absolute;
+  z-index: 20;
+  bottom: calc(1rem + var(--safe-b));
+  left: calc(1rem + var(--safe-l));
+}
+
+@media (min-width: 640px) {
+  .pane-corner {
+    bottom: calc(1.25rem + var(--safe-b));
+    left: calc(1.25rem + var(--safe-l));
+  }
+}
+
+/* 左侧有面板时（剧情层），左下角的浮层要让到面板右边 */
+[data-layout='desktop'] .pane-corner--after-list,
+[data-layout='landscape'] .pane-corner--after-list {
+  left: calc(var(--list-w) + 1.25rem + var(--safe-l));
+}
+
+/* 横屏矮屏：按钮栈高度不够，隐藏缩放钮（双指缩放可用） */
+[data-layout='landscape'] .controls-zoom {
+  display: none;
+}
+
+/* ============================================================
+   装饰母题
+   ============================================================ */
+
+/* 45° 斜纹：面板与按钮上的细线纹理 */
+.pattern-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.05) 0px,
+    rgba(255, 255, 255, 0.05) 1px,
+    transparent 1px,
+    transparent 7px
+  );
+}
+
+/* 渐晕暗角：压在地图上，不参与拖拽 */
+.vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 46%,
+    rgba(6, 8, 10, 0.42) 78%,
+    rgba(4, 5, 7, 0.86) 100%
+  );
+}
+
+/* ============================================================
+   地图标记
+   ============================================================ */
+
+/* 标记整体跟随世界缩放，但做部分反向补偿，保证放大后仍然可读 */
+.marker-scale {
+  transform: scale(var(--inv-scale, 1));
+  transform-origin: 0 0;
+}
+
+/*
+ * 聚焦预览卡：抵消反向缩放，屏幕尺寸恒定。
+ * --inv-scale 由地图容器写在世界层上（= 1 / scale^0.5），这里取倒数把它抵消掉。
+ * 必须放在普通 div 上 —— motion 会写内联 transform。
+ */
+.focus-card {
+  position: relative;
+  transform: scale(calc(1 / var(--inv-scale, 1)));
+  transform-origin: 50% 100%;
+}
+
+/* 标签气泡的尖角，指向地图锚点 */
+.label-tail {
+  width: 0;
+  height: 0;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-top: 12px solid rgba(8, 10, 13, 0.94);
+}
+
+/* 预览卡的尖角 */
+.preview-tail {
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-top: 16px solid #f2f4f6;
+}
+
+/* 焦点环：键盘可达 */
+.focus-ring:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 3px;
+}
+
+/* ============================================================
+   关卡层：地图变灰、偏蓝图质感
+   ============================================================ */
+.map-overview {
+  position: relative;
+  filter: grayscale(0.62) brightness(0.8) contrast(1.06);
+}
+
+/* 蓝图坐标网格，叠在底图上 */
+.map-overview::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(120, 170, 210, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 170, 210, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* 禁用态的斜杠（对齐录屏的「演习」不可用样式） */
+.slash-disabled::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top right,
+    transparent calc(50% - 1px),
+    rgba(255, 255, 255, 0.32) calc(50% - 1px),
+    rgba(255, 255, 255, 0.32) calc(50% + 1px),
+    transparent calc(50% + 1px)
+  );
+}
+
+/* ============================================================
+   干员界面
+   桌面 / 横屏矮屏：左立绘 + 右信息卡；堆叠（竖屏手机）：信息卡换成左下角紧凑块
+   ============================================================ */
+.op-card {
+  display: none;
+  width: 38%;
+  max-width: 520px;
+  padding: 0 2.5rem 7rem;
+}
+
+[data-layout='desktop'] .op-card,
+[data-layout='landscape'] .op-card {
+  display: flex;
+}
+
+[data-layout='landscape'] .op-card {
+  width: 300px;
+  max-width: none;
+  padding: 0 1.5rem 5rem;
+}
+
+.op-compact {
+  display: block;
+}
+
+[data-layout='desktop'] .op-compact,
+[data-layout='landscape'] .op-compact {
+  display: none;
+}
+
+/* 中缝竖排大字：只有桌面端有足够高度 */
+.op-seam {
+  display: none;
+  position: absolute;
+  inset-y: 0;
+  right: 0;
+  transform: translateX(50%);
+  align-items: center;
+}
+
+[data-layout='desktop'] .op-seam {
+  display: flex;
+}
+
+.op-seam > span {
+  font-size: 10vh;
+}
+
+.op-watermark {
+  display: none;
+  position: absolute;
+  bottom: 8rem;
+  left: 2rem;
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  line-height: 1;
+  letter-spacing: 0.25em;
+  color: rgba(255, 255, 255, 0.08);
+}
+
+[data-layout='desktop'] .op-watermark {
+  display: block;
+}
+
+.op-thumb {
+  width: 5rem;
+  height: 5rem;
+}
+
+[data-layout='stack'] .op-thumb,
+[data-layout='landscape'] .op-thumb {
+  width: 4rem;
+  height: 4rem;
+}
+
+/* ============================================================
+   滚动条：面板里出现滚动时保持细窄
+   ============================================================ */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ============================================================
+   触屏：没有 hover，按下反馈更明显
+   ============================================================ */
+@media (pointer: coarse) {
+  /* 标记和按钮不参与长按选中/放大 */
+  button {
+    touch-action: manipulation;
+  }
+}
+
+/* ============================================================
+   无障碍：减弱动效
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

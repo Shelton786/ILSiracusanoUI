@@ -1,0 +1,26 @@
+{
+  "_note": "章节数据。nameIt 为意大利语副标题（第一章取自录屏原文，其余为同风格自拟）。stageIds 顺序即关卡列表顺序。",
+  "chapters": [
+    {
+      "id": "ch1",
+      "name": "自诩荒野",
+      "nameIt": "Terra desolata autoproclamata",
+      "code": "CH-1",
+      "stageIds": ["s1", "s2", "s3", "s4", "s5"]
+    },
+    {
+      "id": "ch2",
+      "name": "连阴雨季",
+      "nameIt": "Stagione delle piogge senza fine",
+      "code": "CH-2",
+      "stageIds": ["s6", "s7", "s8"]
+    },
+    {
+      "id": "ch3",
+      "name": "一匹归狼",
+      "nameIt": "Un lupo che ritorna",
+      "code": "CH-3",
+      "stageIds": ["s9", "s10", "s11", "s12", "s13"]
+    }
+  ]
+}

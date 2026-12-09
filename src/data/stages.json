@@ -1,0 +1,251 @@
+{
+  "_note": "关卡数据。nodeId 指向 nodes.json 的地点，用于地图联动；type: pre=行动前 / post=行动后 / interlude=幕间。关卡名为按原作风格自拟。",
+  "stages": [
+    {
+      "id": "s1",
+      "code": "IS-1",
+      "name": "雨落新城区",
+      "type": "pre",
+      "chapterId": "ch1",
+      "nodeId": "street",
+      "recommended": { "label": "推荐平均等级", "level": "精英1 LV.1" },
+      "desc": "新城区的大街从不缺少雨。有人在等一班不会来的车，有人在等一句不会来的道歉。",
+      "mechanic": {
+        "title": "血债账簿",
+        "text": "击败敌人后获得血债印记；印记可在行动结束时按数量结算额外报酬。"
+      },
+      "stars": { "normal": 3, "raid": true },
+      "raidAvailable": true,
+      "drillAvailable": false,
+      "apCost": 9,
+      "rewards": [
+        { "id": "r-s1-1", "name": "血债印记", "kind": "material" },
+        { "id": "r-s1-2", "name": "叙拉古芯片", "kind": "chip" },
+        { "id": "r-s1-3", "name": "旧式台灯", "kind": "furniture" }
+      ]
+    },
+    {
+      "id": "s2",
+      "code": "IS-ST-1",
+      "name": "幕间·大饭店的夜",
+      "type": "interlude",
+      "chapterId": "ch1",
+      "nodeId": "hotel",
+      "recommended": { "label": "推荐平均等级", "level": "精英1 LV.1" },
+      "desc": "大饭店的顶层套房常年亮着灯。服务生说，那位客人从不点餐，只点一份当天的报纸。",
+      "stars": { "normal": 3, "raid": false },
+      "raidAvailable": false,
+      "drillAvailable": false,
+      "apCost": 0,
+      "rewards": [{ "id": "r-s2-1", "name": "叙拉古芯片", "kind": "chip" }]
+    },
+    {
+      "id": "s3",
+      "code": "IS-2",
+      "name": "洗车店",
+      "type": "pre",
+      "chapterId": "ch1",
+      "nodeId": "auto",
+      "recommended": { "label": "推荐平均等级", "level": "精英1 LV.20" },
+      "desc": "招牌上的字掉了一半，剩下的那一半仍然在招揽客人。洗车的水声盖过了所有不该被听见的话。",
+      "mechanic": {
+        "title": "血债账簿",
+        "text": "击败敌人后获得血债印记；印记可在行动结束时按数量结算额外报酬。"
+      },
+      "stars": { "normal": 2, "raid": false },
+      "raidAvailable": true,
+      "drillAvailable": true,
+      "apCost": 12,
+      "rewards": [
+        { "id": "r-s3-1", "name": "血债印记", "kind": "material" },
+        { "id": "r-s3-2", "name": "叙拉古芯片", "kind": "chip" }
+      ]
+    },
+    {
+      "id": "s4",
+      "code": "IS-3",
+      "name": "苦咖啡",
+      "type": "pre",
+      "chapterId": "ch1",
+      "nodeId": "cafe",
+      "recommended": { "label": "推荐平均等级", "level": "精英1 LV.30" },
+      "desc": "咖啡店只开到雨停。老板把每张桌子的账都记在脑子里，也记在别人的名字上。",
+      "mechanic": {
+        "title": "血债账簿",
+        "text": "击败敌人后获得血债印记；印记可在行动结束时按数量结算额外报酬。"
+      },
+      "stars": { "normal": 1, "raid": false },
+      "raidAvailable": false,
+      "drillAvailable": true,
+      "apCost": 12,
+      "rewards": [
+        { "id": "r-s4-1", "name": "血债印记", "kind": "material" },
+        { "id": "r-s4-2", "name": "旧式台灯", "kind": "furniture" }
+      ]
+    },
+    {
+      "id": "s5",
+      "code": "IS-ST-4",
+      "name": "幕间·灰厅",
+      "type": "interlude",
+      "chapterId": "ch1",
+      "nodeId": "gov",
+      "recommended": { "label": "推荐平均等级", "level": "精英1 LV.1" },
+      "desc": "“政府就像灰厅中那场圆桌的桌布。”——谁都可以伸手去抚平它，谁都不敢先开口。",
+      "stars": { "normal": 3, "raid": false },
+      "raidAvailable": false,
+      "drillAvailable": false,
+      "apCost": 0,
+      "rewards": [{ "id": "r-s5-1", "name": "叙拉古芯片", "kind": "chip" }]
+    },
+    {
+      "id": "s6",
+      "code": "IS-4",
+      "name": "露珠与枪口",
+      "type": "post",
+      "chapterId": "ch2",
+      "nodeId": "florist",
+      "recommended": { "label": "推荐平均等级", "level": "精英2 LV.1" },
+      "desc": "花店的橱窗总是擦得很亮，亮到能照出整条街的雨。也照得出停在对面那辆车的车牌。",
+      "mechanic": {
+        "title": "血债账簿",
+        "text": "击败敌人后获得血债印记；印记可在行动结束时按数量结算额外报酬。"
+      },
+      "stars": { "normal": 0, "raid": false },
+      "raidAvailable": true,
+      "drillAvailable": true,
+      "apCost": 15,
+      "rewards": [
+        { "id": "r-s6-1", "name": "血债印记", "kind": "material" },
+        { "id": "r-s6-2", "name": "叙拉古芯片", "kind": "chip" },
+        { "id": "r-s6-3", "name": "干员信物", "kind": "currency" }
+      ]
+    },
+    {
+      "id": "s7",
+      "code": "IS-5",
+      "name": "马蒂诺的证词",
+      "type": "post",
+      "chapterId": "ch2",
+      "nodeId": "pizza",
+      "recommended": { "label": "推荐平均等级", "level": "精英2 LV.10" },
+      "desc": "马蒂诺记得每一位客人的口味，也记得每一位客人离开时的脸色。今天两样都对不上。",
+      "stars": { "normal": 0, "raid": false },
+      "raidAvailable": false,
+      "drillAvailable": true,
+      "apCost": 15,
+      "rewards": [
+        { "id": "r-s7-1", "name": "血债印记", "kind": "material" },
+        { "id": "r-s7-2", "name": "旧式台灯", "kind": "furniture" }
+      ]
+    },
+    {
+      "id": "s8",
+      "code": "IS-6",
+      "name": "树荫之下",
+      "type": "post",
+      "chapterId": "ch2",
+      "nodeId": "park",
+      "recommended": { "label": "推荐平均等级", "level": "精英2 LV.20" },
+      "desc": "树荫公园的长椅上，有人在练习一句台词。念到第三遍时，雨水把台词冲散了。",
+      "stars": { "normal": 3, "raid": false },
+      "raidAvailable": false,
+      "drillAvailable": true,
+      "apCost": 15,
+      "rewards": [{ "id": "r-s8-1", "name": "叙拉古芯片", "kind": "chip" }]
+    },
+    {
+      "id": "s9",
+      "code": "IS-7",
+      "name": "剧场之外",
+      "type": "pre",
+      "chapterId": "ch3",
+      "nodeId": "theater",
+      "recommended": { "label": "推荐平均等级", "level": "精英2 LV.30" },
+      "desc": "米兰剧场外的人群散得很慢。演出结束了，真正的演出才刚要开始。",
+      "mechanic": {
+        "title": "血债账簿",
+        "text": "击败敌人后获得血债印记；印记可在行动结束时按数量结算额外报酬。"
+      },
+      "stars": { "normal": 0, "raid": false },
+      "raidAvailable": true,
+      "drillAvailable": true,
+      "apCost": 18,
+      "rewards": [
+        { "id": "r-s9-1", "name": "血债印记", "kind": "material" },
+        { "id": "r-s9-2", "name": "干员信物", "kind": "currency" }
+      ]
+    },
+    {
+      "id": "s10",
+      "code": "IS-8",
+      "name": "小径尽头",
+      "type": "post",
+      "chapterId": "ch3",
+      "nodeId": "path",
+      "recommended": { "label": "推荐平均等级", "level": "精英2 LV.40" },
+      "desc": "小径公园的路灯只亮一半。走到尽头的人，通常不打算原路返回。",
+      "stars": { "normal": 0, "raid": false },
+      "raidAvailable": false,
+      "drillAvailable": false,
+      "apCost": 18,
+      "rewards": [{ "id": "r-s10-1", "name": "叙拉古芯片", "kind": "chip" }]
+    },
+    {
+      "id": "s11",
+      "code": "IS-9",
+      "name": "铁窗之后",
+      "type": "post",
+      "chapterId": "ch3",
+      "nodeId": "prison",
+      "recommended": { "label": "推荐平均等级", "level": "精英2 LV.50" },
+      "desc": "沃罗西尼监狱的走廊很长，长到足够把一句话想清楚，再把它咽回去。",
+      "stars": { "normal": 0, "raid": false },
+      "raidAvailable": false,
+      "drillAvailable": false,
+      "apCost": 21,
+      "rewards": [{ "id": "r-s11-1", "name": "血债印记", "kind": "material" }]
+    },
+    {
+      "id": "s12",
+      "code": "IS-10",
+      "name": "法庭之上",
+      "type": "post",
+      "chapterId": "ch3",
+      "nodeId": "court",
+      "recommended": { "label": "推荐平均等级", "level": "精英2 LV.60" },
+      "desc": "法庭的钟敲了十二下。被告席上的人抬起头，像是在看天花板上的雨。",
+      "stars": { "normal": 0, "raid": false },
+      "raidAvailable": true,
+      "drillAvailable": true,
+      "apCost": 21,
+      "rewards": [
+        { "id": "r-s12-1", "name": "血债印记", "kind": "material" },
+        { "id": "r-s12-2", "name": "干员信物", "kind": "currency" }
+      ]
+    },
+    {
+      "id": "s13",
+      "code": "IS-11",
+      "name": "白色走廊",
+      "type": "post",
+      "chapterId": "ch3",
+      "nodeId": "hospital",
+      "recommended": { "label": "推荐平均等级", "level": "精英2 LV.70" },
+      "desc": "医院的白色走廊没有尽头。消毒水的味道盖过了所有告别。",
+      "mechanic": {
+        "title": "血债账簿",
+        "text": "击败敌人后获得血债印记；印记可在行动结束时按数量结算额外报酬。"
+      },
+      "stars": { "normal": 0, "raid": false },
+      "raidAvailable": true,
+      "drillAvailable": false,
+      "apCost": 24,
+      "rewards": [
+        { "id": "r-s13-1", "name": "血债印记", "kind": "material" },
+        { "id": "r-s13-2", "name": "叙拉古芯片", "kind": "chip" },
+        { "id": "r-s13-3", "name": "旧式台灯", "kind": "furniture" }
+      ]
+    }
+  ]
+}

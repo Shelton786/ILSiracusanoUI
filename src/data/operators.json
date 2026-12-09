@@ -1,0 +1,54 @@
+{
+  "_note": "干员数据。名称与说明为按原作风格自拟的占位内容，可整体替换。portrait 对应 components/ui/Portrait.tsx 的程序化立绘。",
+  "operators": [
+    {
+      "id": "op1",
+      "nameEn": "IL LUPO",
+      "nameZh": "归狼",
+      "desc": [
+        "叙拉古的旧秩序里，狼是唯一被允许沉默的猎手。它不吠，也不解释。",
+        "擅长在雨夜追踪与压制，能在敌人察觉之前切断退路。"
+      ],
+      "tint": "#8f0f22",
+      "badge": 3,
+      "portrait": "wolf"
+    },
+    {
+      "id": "op2",
+      "nameEn": "LA CIVETTA",
+      "nameZh": "夜鸮",
+      "desc": [
+        "她习惯在高处看着整条街，把每个人的去向记成一张网。",
+        "擅长远程侦察与标记，能让视野内的敌人无处藏身。"
+      ],
+      "tint": "#1e5f8a",
+      "badge": 2,
+      "portrait": "falcon"
+    },
+    {
+      "id": "op3",
+      "nameEn": "IL CONTE",
+      "nameZh": "计数官",
+      "desc": [
+        "他记得每一笔账，也记得每一笔账背后的人。记性太好的人，通常睡不着。",
+        "擅长资源调度与持续作战，能把战线的损耗压到最低。"
+      ],
+      "tint": "#3c6b4a",
+      "badge": 5,
+      "portrait": "scribe"
+    },
+    {
+      "id": "op4",
+      "nameEn": "LA ROSA",
+      "nameZh": "白玫瑰",
+      "desc": [
+        "她把花留在现场，把名字留在花上。收到花的人，往往已经来不及辩解。",
+        "擅长定点清除与爆发输出，适合处理高优先目标。"
+      ],
+      "tint": "#6a4f8a",
+      "badge": 1,
+      "portrait": "guard",
+      "ended": true
+    }
+  ]
+}

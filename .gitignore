@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-verify*
+.tmp
+.DS_Store
+*.local
+
+# 录屏原片 492MB，不入库（本地保留即可）
+*.mov

@@ -1,0 +1,218 @@
+{
+  "_note": "地点数据。geo 为 GCJ-02 经纬度（唯一坐标来源），世界像素坐标由 src/lib/geo.ts 投影得到。文案沿用原作题材，其中三条取自录屏原文，其余为同语气补写。",
+  "locations": [
+    {
+      "id": "gov",
+      "name": "沃罗西尼市政府中心",
+      "code": "IS-ST-4",
+      "geo": {
+        "lng": 15.289276,
+        "lat": 37.091422
+      },
+      "state": "done",
+      "art": "gov",
+      "desc": "“政府就像灰厅中那场圆桌的桌布。”"
+    },
+    {
+      "id": "florist",
+      "name": "露珠花店",
+      "code": "IS-4",
+      "geo": {
+        "lng": 15.320622,
+        "lat": 37.09258
+      },
+      "ex": true,
+      "state": "open",
+      "art": "florist",
+      "desc": "花店的橱窗总是擦得很亮，亮到能照出整条街的雨。"
+    },
+    {
+      "id": "auto",
+      "name": "洗车店",
+      "code": "IS-2",
+      "geo": {
+        "lng": 15.26982,
+        "lat": 37.083895
+      },
+      "ex": true,
+      "state": "open",
+      "art": "auto",
+      "desc": "招牌上的字掉了一半，剩下的那一半仍然在招揽客人。"
+    },
+    {
+      "id": "cafe",
+      "name": "咖啡店",
+      "code": "IS-3",
+      "geo": {
+        "lng": 15.265497,
+        "lat": 37.072895
+      },
+      "ex": true,
+      "state": "open",
+      "art": "cafe",
+      "desc": "咖啡店里永远有人在谈事情，声音压得很低。"
+    },
+    {
+      "id": "hotel",
+      "name": "沃罗西尼大饭店",
+      "code": "IS-ST-1",
+      "geo": {
+        "lng": 15.297924,
+        "lat": 37.079842
+      },
+      "state": "done",
+      "art": "hotel",
+      "desc": "大饭店的旋转门转个不停，进出的人从不互相打量。"
+    },
+    {
+      "id": "street",
+      "name": "新城区大街",
+      "code": "IS-1",
+      "geo": {
+        "lng": 15.282071,
+        "lat": 37.076079
+      },
+      "state": "done",
+      "art": "street",
+      "desc": "新城区的大街，建筑群十分壮观，但是它外观的棱角对于一些家族来说，有些太过锐利了。"
+    },
+    {
+      "id": "pizza",
+      "name": "马蒂诺披萨",
+      "code": "IS-5",
+      "geo": {
+        "lng": 15.271982,
+        "lat": 37.063631
+      },
+      "state": "open",
+      "art": "pizza",
+      "desc": "披萨店的炉子从早到晚没熄过，店主对谁都笑。"
+    },
+    {
+      "id": "park",
+      "name": "树荫公园",
+      "code": "IS-6",
+      "geo": {
+        "lng": 15.291799,
+        "lat": 37.065657
+      },
+      "state": "done",
+      "art": "park",
+      "desc": "公园的树荫很密，适合不想被看见的人散步。"
+    },
+    {
+      "id": "theater",
+      "name": "米兰剧场外",
+      "code": "IS-7",
+      "geo": {
+        "lng": 15.315218,
+        "lat": 37.074053
+      },
+      "state": "open",
+      "art": "theater",
+      "desc": "名气正旺的主演的海报正在被工人撤下，人们私下交谈着他前一天出席过一个家族宴会的事情。"
+    },
+    {
+      "id": "path",
+      "name": "小径公园",
+      "code": "IS-8",
+      "geo": {
+        "lng": 15.324225,
+        "lat": 37.06392
+      },
+      "state": "locked",
+      "art": "park",
+      "desc": "小径公园的路很窄，两个人并排走就会碰肩。",
+      "unknown": true
+    },
+    {
+      "id": "prison",
+      "name": "沃罗西尼监狱",
+      "code": "IS-9",
+      "geo": {
+        "lng": 15.326027,
+        "lat": 37.086211
+      },
+      "state": "locked",
+      "art": "prison",
+      "desc": "监狱的外墙比城里的任何一栋楼都要高。",
+      "unknown": true
+    },
+    {
+      "id": "court",
+      "name": "沃罗西尼法庭",
+      "code": "IS-10",
+      "geo": {
+        "lng": 15.310174,
+        "lat": 37.082158
+      },
+      "state": "open",
+      "art": "court",
+      "desc": "法庭的门开着，但没有人愿意从那扇门走进去。"
+    },
+    {
+      "id": "hospital",
+      "name": "医院",
+      "code": "IS-11",
+      "geo": {
+        "lng": 15.300806,
+        "lat": 37.058999
+      },
+      "ex": true,
+      "state": "open",
+      "art": "hospital",
+      "desc": "医院里很安静，安静到能听见雨停。",
+      "unknown": true
+    }
+  ],
+  "routes": [
+    {
+      "from": "gov",
+      "to": "hotel"
+    },
+    {
+      "from": "hotel",
+      "to": "court"
+    },
+    {
+      "from": "court",
+      "to": "prison"
+    },
+    {
+      "from": "prison",
+      "to": "florist"
+    },
+    {
+      "from": "auto",
+      "to": "street"
+    },
+    {
+      "from": "street",
+      "to": "hotel"
+    },
+    {
+      "from": "street",
+      "to": "park"
+    },
+    {
+      "from": "cafe",
+      "to": "pizza"
+    },
+    {
+      "from": "pizza",
+      "to": "park"
+    },
+    {
+      "from": "park",
+      "to": "hospital"
+    },
+    {
+      "from": "theater",
+      "to": "path"
+    },
+    {
+      "from": "hotel",
+      "to": "theater"
+    }
+  ]
+}
