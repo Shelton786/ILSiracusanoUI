@@ -4,24 +4,20 @@
   "version": "0.1.0",
   "type": "module",
   "license": "AGPL-3.0-only",
-  "description": "《明日方舟》叙拉古人活动界面的 React 复刻：城市地图探索、关卡列表、剧情探索与干员界面",
+  "description": "《明日方舟》叙拉古人活动界面的 React 复刻 —— monorepo：packages/ui 通用组件 + apps/demo 复刻演示",
   "repository": {
     "type": "git",
     "url": "git+ssh://git@github.com/Shelton786/ILSiracusanoUI.git"
   },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "@fontsource/noto-sans-sc": "^5.1.0",
-    "@fontsource/noto-serif-sc": "^5.1.0",
-    "@yunyoujun/ak-ui": "^1.1.0",
-    "framer-motion": "^11.15.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "zustand": "^5.0.2"
+    "dev": "npm run dev --workspace apps/demo",
+    "build": "npm run build --workspace apps/demo",
+    "preview": "npm run preview --workspace apps/demo",
+    "typecheck": "npm run typecheck --workspace packages/ui && npm run typecheck --workspace apps/demo"
   },
   "devDependencies": {
     "@types/react": "^18.3.12",

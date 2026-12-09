@@ -1,0 +1,481 @@
+/**
+ * @il-siracusano/ui 的通用样式。
+ *
+ * 只包含与题材无关的部分：按钮栈、装饰母题、地图标记几何、滚动条、触屏与减弱动效。
+ * 使用方需要自己提供 Tailwind 的 @tailwind 指令与页面骨架（面板位置、导航等）。
+ *
+ * 引入顺序：tokens.css → 本文件，且都要放在使用方自己的 @tailwind 指令之后。
+ *
+ * 刻意不包 @layer：这些规则原本就是不分层 CSS，
+ * 包进 layer 会降低优先级，可能让使用方的 Tailwind utilities 反过来盖掉标记几何。
+ */
+
+/* ===== 右侧按钮栈 ===== */
+/* ============================================================
+   右侧按钮栈
+   深色外环 + 白色内盘 + 黑色图标（对齐录屏）；激活时内盘变蓝。
+   两层都用 grid place-items-center，图标严格居中。
+   ============================================================ */
+
+.map-btn {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(40, 44, 50, 0.88);
+  cursor: pointer;
+}
+
+.map-btn__disc {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  background: #f2f4f6;
+  color: #0b0d10;
+  transition:
+    background-color 0.15s linear,
+    color 0.15s linear;
+}
+
+.map-btn[data-active='true'] .map-btn__disc {
+  background: var(--accent-blue);
+  color: #fff;
+}
+
+.map-btn svg {
+  display: block;
+  width: 25px;
+  height: 25px;
+}
+
+/* 底部大圆钮：深色底 + 白色粗环 + 白色图标 */
+.map-btn--lg {
+  width: 76px;
+  height: 76px;
+  border: 3px solid rgba(255, 255, 255, 0.86);
+  background: rgba(20, 23, 27, 0.92);
+}
+
+.map-btn--lg .map-btn__disc {
+  width: auto;
+  height: auto;
+  background: none;
+  color: #fff;
+}
+
+.map-btn--lg[data-active='true'] .map-btn__disc {
+  background: none;
+  color: var(--accent-blue);
+}
+
+.map-btn--lg svg {
+  width: 30px;
+  height: 30px;
+}
+
+/* 触屏：点击区放大 */
+@media (pointer: coarse) {
+  .map-btn {
+    width: 60px;
+    height: 60px;
+  }
+
+  .map-btn__disc {
+    width: 40px;
+    height: 40px;
+  }
+
+  .map-btn--lg {
+    width: 80px;
+    height: 80px;
+  }
+
+  .map-btn--lg .map-btn__disc {
+    width: auto;
+    height: auto;
+  }
+}
+
+
+/* ===== 装饰母题 ===== */
+/* ============================================================
+   装饰母题
+   ============================================================ */
+
+/* 45° 斜纹：面板与按钮上的细线纹理 */
+.pattern-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.05) 0px,
+    rgba(255, 255, 255, 0.05) 1px,
+    transparent 1px,
+    transparent 7px
+  );
+}
+
+/* 渐晕暗角：压在地图上，不参与拖拽 */
+.vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 46%,
+    rgba(6, 8, 10, 0.42) 78%,
+    rgba(4, 5, 7, 0.86) 100%
+  );
+}
+
+
+/* ===== 地图标记 ===== */
+/* ============================================================
+   地图标记
+
+   几何按录屏实测（1920 宽基准，卡片边长 S ≈ 95px），整体以锚点为原点：
+     锚点    橙色同心圆环，钉在地理坐标上
+     尖角    标签底边水平居中的向下三角，尖端落在锚点上（高 0.42S）
+     标签    深色仿对话框，水平居中于锚点，高 0.89S
+     卡片    正方形，左边缘比标签左边缘靠内 0.08S，底边比标签底边高 0.06S
+             —— 也就是卡片「坐」在标签左端上，并压在标签之上
+     状态标  六边形，中心在卡片底边的中点
+
+   形态开关用 CSS 变量做，切换时只改变量、不改结构：
+     --label-h / --label-bg / --label-line   标签框画不画
+     --card-x / --card-y                     卡片在标签里的偏移
+   ============================================================ */
+
+.marker {
+  position: absolute;
+}
+
+/* 完全抵消地图缩放：标记在屏幕上尺寸恒定 */
+.marker__scale {
+  transform: scale(var(--inv-scale, 1));
+  transform-origin: 0 0;
+}
+
+.marker__body {
+  /* 尺寸规格：随视口宽度缩放，1920 宽时约等于录屏的 95px */
+  --s: clamp(56px, 4.6vw, 88px);
+  --s-focus: clamp(120px, 9.4vw, 180px);
+  --tail-w: calc(var(--s) * 0.3);
+  --tail-h: calc(var(--s) * 0.42);
+  --hex: calc(var(--s) * 0.46);
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+/* ---- 锚点 ---- */
+.marker__anchor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid var(--accent-orange);
+  background: rgba(217, 138, 43, 0.22);
+  pointer-events: none;
+}
+
+.marker__anchor::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--accent-orange);
+}
+
+/* ---- 标签（同时是卡片 / 状态标 / 尖角的定位容器） ---- */
+.marker__label {
+  --pad-r: 20px;
+  --label-h: calc(var(--s) * 0.89);
+  --label-line: rgba(255, 255, 255, 0.72);
+  --card-x: calc(var(--s) * 0.08);
+  --card-y: calc(var(--s) * 0.04);
+
+  position: absolute;
+  left: 0;
+  bottom: var(--tail-h);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  height: var(--label-h);
+  padding-right: var(--pad-r);
+  /* 深色底 + 45° 斜纹（录屏里标签有细斜线纹理） */
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.035) 0px,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    rgba(10, 12, 15, 0.94);
+  border: 1px solid var(--label-line);
+  white-space: nowrap;
+}
+
+/* 卡片在标签里占位：标签左端这一段专门留给卡片 */
+.marker__label-slot {
+  flex: none;
+  width: calc(var(--s) * 1.08);
+}
+
+/* 文字在「卡片右边 → 标签右边」这段区域里水平居中 */
+.marker__label-text {
+  flex: 1;
+  padding: 0 18px;
+  font-size: 15px;
+  line-height: 1;
+  text-align: center;
+  color: var(--text-1);
+}
+
+/* EX：压在标签右下角 */
+.marker__ex {
+  position: absolute;
+  right: 5px;
+  bottom: 2px;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* ---- 卡片：正方形，压在标签之上 ---- */
+.marker__card {
+  position: absolute;
+  left: var(--card-x);
+  bottom: var(--card-y);
+  z-index: 2;
+  width: var(--s);
+  height: var(--s);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  background: var(--bg-1);
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    width 0.24s var(--ease-out),
+    height 0.24s var(--ease-out),
+    border-color 0.15s linear;
+}
+
+.marker__card:hover {
+  border-color: #fff;
+}
+
+.marker--selected .marker__card,
+.marker--hover .marker__card {
+  border-color: #fff;
+  box-shadow: 0 0 0 1px #fff;
+}
+
+/* ---- 状态标：中心在卡片底边中点 ---- */
+.marker__hex {
+  position: absolute;
+  left: calc(var(--card-x) + var(--s) / 2);
+  bottom: var(--card-y);
+  z-index: 3;
+  width: var(--hex);
+  height: calc(var(--hex) * 1.1);
+  transform: translate(-50%, 50%);
+  pointer-events: none;
+}
+
+/* ---- 尖角：标签底边中点，尖端落在锚点 ---- */
+.marker__tail {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: var(--tail-w);
+  height: var(--tail-h);
+  transform: translateX(-50%);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.marker__tail-fill {
+  fill: rgb(10, 12, 15);
+}
+
+.marker__tail-line {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.72);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---- 聚焦：卡片放大成预览卡（正方形），名称移入卡片底部 ----
+   标签框此时只当定位容器用：不画框、宽度等于预览卡边长，
+   这样卡片正好左右居中于锚点，尖角也就在卡片底边中点。
+   状态标收进卡片内部、压在名称条上沿（对齐录屏）。 */
+.marker__name {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: none;
+  padding: 8px 4px;
+  background: rgba(8, 10, 13, 0.96);
+  font-size: 15px;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--text-1);
+}
+
+.marker--focus .marker__label {
+  --pad-r: 0;
+  --label-h: var(--s-focus);
+  --label-line: transparent;
+  --card-x: 0;
+  --card-y: 0;
+  --name-h: 35px;
+  width: var(--s-focus);
+  background: none;
+}
+
+.marker--focus .marker__label-slot,
+.marker--focus .marker__label-text {
+  display: none;
+}
+
+.marker--focus .marker__card {
+  width: var(--s-focus);
+  height: var(--s-focus);
+  border: 2px solid #fff;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.marker--focus .marker__name {
+  display: block;
+}
+
+/* 状态标收进卡片内，压在名称条上沿 */
+.marker--focus .marker__hex {
+  left: 50%;
+  bottom: var(--name-h);
+  transform: translateX(-50%);
+}
+
+/* 聚焦时尖角整块变白，和卡片的白色描边连成一条轮廓 */
+.marker--focus .marker__tail-fill {
+  fill: #f2f4f6;
+}
+
+.marker--focus .marker__tail-line {
+  stroke: #f2f4f6;
+}
+
+/* ---- 紧凑形态：只有正方形卡片 + 向下尖角 ----
+   关卡层 / 剧情层已探明的地点，以及地点层缩到 DETAIL_SCALE 以下时。
+   标签框不画，宽度收成卡片边长，卡片正好左右居中于锚点。 */
+.marker--compact .marker__label,
+[data-detail='low'] .marker--labeled .marker__label {
+  --pad-r: 0;
+  --label-h: var(--s);
+  --label-line: transparent;
+  --card-x: 0;
+  --card-y: 0;
+  width: var(--s);
+  background: none;
+}
+
+.marker--compact .marker__label-slot,
+[data-detail='low'] .marker--labeled .marker__label-slot {
+  display: none;
+}
+
+.marker--compact .marker__label-text,
+[data-detail='low'] .marker--labeled .marker__label-text {
+  display: none;
+}
+
+.marker--compact .marker__hex,
+[data-detail='low'] .marker--labeled .marker__hex {
+  display: none;
+}
+
+/* ---- 剧情层未探明：问号卡 ---- */
+.marker__card--blank {
+  display: grid;
+  place-items: center;
+  background: rgba(16, 19, 23, 0.92);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.marker__question {
+  font-family: var(--font-serif);
+  font-size: calc(var(--s) * 0.46);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text-1);
+}
+
+/* 焦点环：键盘可达 */
+.focus-ring:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 3px;
+}
+
+
+/* ===== 滚动条 / 触屏 / 减弱动效 ===== */
+/* ============================================================
+   滚动条：面板里出现滚动时保持细窄
+   ============================================================ */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ============================================================
+   触屏：没有 hover，按下反馈更明显
+   ============================================================ */
+@media (pointer: coarse) {
+  /* 标记和按钮不参与长按选中/放大 */
+  button {
+    touch-action: manipulation;
+  }
+}
+
+/* ============================================================
+   无障碍：减弱动效
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
