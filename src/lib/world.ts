@@ -8,10 +8,16 @@ export const SCALE_MAX = 2.4;
 
 /**
  * 标记的反向缩放指数。
- * 0 = 标记完全跟随地图缩放；1 = 标记始终保持原尺寸。
- * 取 0.5 是折中：既保留"缩小时标记变小"的地图感，又不会小到看不清。
+ * 1 = 完全抵消地图缩放，标记在屏幕上尺寸恒定（录屏里不同缩放下标记大小一致）。
  */
-export const MARKER_INV_EXP = 0.5;
+export const MARKER_INV_EXP = 1;
+
+/**
+ * 细节阈值：地图缩放低于它时，标记退化为「正方形卡片 + 向下尖角」，
+ * 隐藏标签文字与状态六边形 —— 缩小后标签互相遮挡，反而看不清地点。
+ * 阈值由 MapCanvas 在 apply() 里比较后写到世界层的 data-detail 上，不触发 React 重渲染。
+ */
+export const DETAIL_SCALE = 0.8;
 
 /** 初始视角：略微放大，落在新城区大街一带（对齐录屏开场） */
 export const INITIAL_VIEW = { x: 1250, y: 830, scale: 0.92 };

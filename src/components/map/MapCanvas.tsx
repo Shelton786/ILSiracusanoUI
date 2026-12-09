@@ -7,7 +7,16 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react';
-import { INITIAL_VIEW, MARKER_INV_EXP, SCALE_MAX, SCALE_MIN, WORLD_H, WORLD_W, fitScale } from '../../lib/world';
+import {
+  DETAIL_SCALE,
+  INITIAL_VIEW,
+  MARKER_INV_EXP,
+  SCALE_MAX,
+  SCALE_MIN,
+  WORLD_H,
+  WORLD_W,
+  fitScale,
+} from '../../lib/world';
 import { geoToWorld } from '../../lib/geo';
 import { MAP_MS, clamp, tween, type Tween } from '../../lib/anim';
 import type { FlyOptions, Insets, MapAdapter } from '../../lib/map/adapter';
@@ -77,8 +86,11 @@ export function MapCanvas({ world, overlay }: { world: ReactNode; overlay: React
     if (!el) return;
     const { x, y, scale } = view.current;
     el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
-    // 标记的反向缩放系数：缩得越小，标记越接近原尺寸
+    // 标记完全抵消地图缩放，在屏幕上尺寸恒定
     el.style.setProperty('--inv-scale', String(1 / Math.pow(scale, MARKER_INV_EXP)));
+    // 细节档位：缩得比阈值小就收起标签（只在跨阈值时写 DOM，不触发 React 重渲染）
+    const detail = scale >= DETAIL_SCALE ? 'high' : 'low';
+    if (el.dataset.detail !== detail) el.dataset.detail = detail;
   }, []);
 
   /** 限制拖拽范围：地图不能被拖出视口 */

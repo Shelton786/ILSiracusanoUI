@@ -15,10 +15,13 @@ const TABS: { mode: ViewMode; label: string; hint: string }[] = [
 ];
 
 /**
- * 左上角导航：返回（按视图栈回退）+ 主页 + 模式切换。
+ * 左上角导航。
  *
- * 宽度 < 640 时模式切换折到第二行，给右上角的理智计数让位；
- * 触屏没有 hover，所以放大/回弹只保留按下的那一下。
+ * 结构照录屏：一条深灰横条（直角、无圆角），从左到右依次是
+ *   返回箭头 │ 竖分隔线 │ 网络线装饰 + 实心房子
+ * 模式切换是补充入口，放在横条右侧外面，不占横条本身。
+ *
+ * 窄屏（< 640）时模式切换折到第二行，给右上角的理智计数让位。
  */
 export function TopNav() {
   const api = useMapApi();
@@ -37,47 +40,41 @@ export function TopNav() {
   const hover = coarse ? undefined : { scale: 1.05 };
 
   return (
-    <nav
-      aria-label="导航"
-      className="pointer-events-none absolute top-3 left-3 z-30 flex flex-wrap items-center gap-1 sm:top-4 sm:left-4 max-sm:right-3"
-    >
-      <motion.button
-        type="button"
-        disabled={!canBack}
-        onClick={back}
-        aria-label={canBack ? '返回上一个视图' : '返回（当前是第一个视图）'}
-        title={canBack ? '返回上一个视图' : '返回（当前是第一个视图）'}
-        whileHover={canBack ? hover : undefined}
-        whileTap={canBack ? { scale: 0.95 } : undefined}
-        transition={T.fast}
-        className={`grid h-11 w-11 place-items-center bg-[rgba(10,12,15,0.78)] ${
-          canBack ? 'focus-ring text-ink-1 hover:text-white' : 'cursor-default text-ink-3'
-        }`}
-      >
-        <BackIcon className="h-5 w-5" />
-      </motion.button>
+    <nav aria-label="导航" className="top-nav">
+      <div className="top-nav__bar">
+        <motion.button
+          type="button"
+          disabled={!canBack}
+          onClick={back}
+          aria-label={canBack ? '返回上一个视图' : '返回（当前是第一个视图）'}
+          title={canBack ? '返回上一个视图' : '返回（当前是第一个视图）'}
+          whileHover={canBack ? hover : undefined}
+          whileTap={canBack ? { scale: 0.95 } : undefined}
+          transition={T.fast}
+          className={`top-nav__btn ${canBack ? 'focus-ring' : 'top-nav__btn--off'}`}
+        >
+          <BackIcon />
+        </motion.button>
 
-      <span className="h-6 w-px bg-white/15" />
+        <span className="top-nav__sep" aria-hidden="true" />
 
-      <motion.button
-        type="button"
-        aria-label="主页：回到初始视角"
-        title="主页：回到初始视角"
-        onClick={goHome}
-        whileHover={hover}
-        whileTap={{ scale: 0.95 }}
-        transition={T.fast}
-        className="focus-ring grid h-11 w-11 place-items-center bg-[rgba(10,12,15,0.78)] text-ink-1 hover:text-white"
-      >
-        <HomeIcon className="h-5 w-5" />
-      </motion.button>
+        <motion.button
+          type="button"
+          onClick={goHome}
+          aria-label="主页：回到初始视角"
+          title="主页：回到初始视角"
+          whileHover={hover}
+          whileTap={{ scale: 0.95 }}
+          transition={T.fast}
+          className="focus-ring top-nav__btn top-nav__home"
+        >
+          <NavNet />
+          <HomeIcon className="top-nav__house" />
+        </motion.button>
+      </div>
 
       {/* 模式切换（窄屏折到第二行） */}
-      <div
-        role="tablist"
-        aria-label="探索模式"
-        className="pointer-events-auto ml-2 flex items-center bg-[rgba(10,12,15,0.78)] max-sm:order-3 max-sm:ml-0 max-sm:w-full"
-      >
+      <div role="tablist" aria-label="探索模式" className="top-nav__tabs">
         {TABS.map((tab) => {
           const active = mode === tab.mode;
           return (
@@ -88,16 +85,14 @@ export function TopNav() {
               aria-selected={active}
               title={tab.hint}
               onClick={() => setMode(tab.mode)}
-              className={`focus-ring relative flex-1 px-3 py-2.5 text-xs tracking-widest transition-colors sm:flex-none sm:px-4 sm:text-sm ${
-                active ? 'text-white' : 'text-ink-3 hover:text-ink-1'
-              }`}
+              className={`focus-ring top-nav__tab ${active ? 'top-nav__tab--on' : ''}`}
             >
               {tab.label}
               {active && (
                 <motion.span
                   layoutId="mode-underline"
                   transition={{ duration: 0.18, ease: EASE }}
-                  className="absolute inset-x-2 bottom-1 h-0.5 bg-accent-red"
+                  className="top-nav__underline"
                 />
               )}
             </button>
@@ -105,5 +100,49 @@ export function TopNav() {
         })}
       </div>
     </nav>
+  );
+}
+
+/**
+ * 主页按钮背后的网络线装饰。
+ *
+ * 录屏里房子图标周围有一片「节点 + 连线」星座式的细线图形，
+ * 这里是固定坐标的手绘版本（不随机，每次渲染一致）。
+ */
+function NavNet() {
+  return (
+    <svg
+      className="top-nav__net"
+      viewBox="0 0 96 48"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+    >
+      <g stroke="rgba(255,255,255,0.34)" strokeWidth="0.6" fill="none">
+        <path d="M2 6 L18 14 L31 5 L44 16 L62 9 L78 18 L94 6" />
+        <path d="M2 6 L8 26 L18 14 M8 26 L24 38 L31 5 M24 38 L44 16" />
+        <path d="M44 16 L52 34 L62 9 M52 34 L70 42 L78 18 M70 42 L94 30 L94 6" />
+        <path d="M8 26 L2 44 M24 38 L18 46 M52 34 L44 46 M70 42 L78 46 M94 30 L88 44" />
+        <path d="M18 14 L24 38 M31 5 L52 34 M62 9 L70 42 M78 18 L94 30" />
+      </g>
+      <g fill="rgba(255,255,255,0.62)">
+        <circle cx="2" cy="6" r="1.3" />
+        <circle cx="18" cy="14" r="1.6" />
+        <circle cx="31" cy="5" r="1.2" />
+        <circle cx="44" cy="16" r="1.5" />
+        <circle cx="62" cy="9" r="1.2" />
+        <circle cx="78" cy="18" r="1.6" />
+        <circle cx="94" cy="6" r="1.2" />
+        <circle cx="8" cy="26" r="1.4" />
+        <circle cx="24" cy="38" r="1.6" />
+        <circle cx="52" cy="34" r="1.4" />
+        <circle cx="70" cy="42" r="1.5" />
+        <circle cx="94" cy="30" r="1.3" />
+        <circle cx="2" cy="44" r="1.1" />
+        <circle cx="18" cy="46" r="1.2" />
+        <circle cx="44" cy="46" r="1.1" />
+        <circle cx="78" cy="46" r="1.2" />
+        <circle cx="88" cy="44" r="1.1" />
+      </g>
+    </svg>
   );
 }

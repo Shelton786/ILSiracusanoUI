@@ -3,13 +3,20 @@ import { useMapApi } from './MapCanvas';
 import { useAppStore } from '../../store/useAppStore';
 import { T } from '../../lib/anim';
 import { IconButton } from '../ui/IconButton';
-import { CrosshairIcon, FitIcon, RotorIcon, ScopeIcon } from '../ui/icons';
+import { BoxExIcon, CastleIcon, CollapseIcon, CrosshairIcon, ScopeIcon } from '../ui/icons';
 import type { LocationNode } from '../../types';
 
 /**
- * 右侧竖排按钮栈（对齐录屏的 4 枚图标钮 + 底部大圆钮）。
- * 另补两枚缩放钮：触屏没有滚轮，需要显式的缩放入口（双指缩放也已支持）。
- * 横屏矮屏高度不够，隐藏缩放钮，只留复位。
+ * 右侧竖排按钮栈。
+ *
+ * 数量与图标都照录屏：4 枚小钮 + 底部 1 枚大圆钮。
+ *   侦察   双筒望远镜 —— 展开 / 收起全部地点标签
+ *   定位   四向箭头   —— 飞回当前聚焦的地点（没有就回到概览）
+ *   EX     箱子       —— 只显示含挑战内容的地点
+ *   观测   城堡       —— 显示 / 隐藏路线
+ *   大圆钮 向下三角   —— 复位视角
+ *
+ * 缩放靠滚轮 / 双指 / 键盘 + −，不再另加按钮（原版没有）。
  */
 export function MapControls({ nodes }: { nodes: LocationNode[] }) {
   const api = useMapApi();
@@ -24,53 +31,39 @@ export function MapControls({ nodes }: { nodes: LocationNode[] }) {
   /** 定位：有聚焦地点就飞过去，没有就回到初始视角 */
   const locate = () => {
     const node = nodes.find((n) => n.id === nodeId);
-    if (node) {
-      api.flyTo(node.geo, { minScale: 0.95, offsetY: 70 });
-    } else {
-      api.reset();
-    }
+    if (node) api.flyTo(node.geo, { minScale: 0.95, offsetY: 70 });
+    else api.reset();
   };
 
   return (
-    // 定位与垂直居中放在外层：motion 会写内联 transform，会盖掉 Tailwind 的 -translate-y-1/2
-    <div className="pointer-events-none absolute top-1/2 right-3 z-20 -translate-y-1/2 sm:right-5">
+    // 垂直居中放在外层：motion 会写内联 transform，会盖掉 Tailwind 的 -translate-y-1/2
+    <div className="pointer-events-none absolute top-1/2 right-4 z-20 -translate-y-1/2">
       <motion.div
         initial={{ opacity: 0, x: 18 }}
         animate={{ opacity: 1, x: 0 }}
         exit={{ opacity: 0, x: 18 }}
         transition={T.base}
-        className="flex flex-col items-center gap-3"
+        className="flex flex-col items-center gap-3.5"
       >
-      <IconButton label="侦察：展开或收起全部地点标签" active={showLabels} onClick={toggleLabels}>
-        <RotorIcon />
-      </IconButton>
-
-      <IconButton label="定位：回到当前聚焦的地点" onClick={locate}>
-        <CrosshairIcon />
-      </IconButton>
-
-      <IconButton label="EX：只显示含挑战内容的地点" active={onlyEx} onClick={toggleEx}>
-        <span className="font-serif text-[11px] leading-none font-bold tracking-tight">EX</span>
-      </IconButton>
-
-      <IconButton label="观测：显示或隐藏路线" active={showRoutes} onClick={toggleRoutes}>
-        <ScopeIcon />
-      </IconButton>
-
-      <span className="controls-zoom my-1 h-px w-6 bg-white/20" />
-
-      <div className="controls-zoom flex flex-col items-center gap-3">
-        <IconButton label="放大" size="sm" onClick={() => api.zoomBy(1.25)}>
-          <span className="text-base leading-none font-medium">+</span>
+        <IconButton label="侦察：展开或收起全部地点标签" active={showLabels} onClick={toggleLabels}>
+          <ScopeIcon />
         </IconButton>
-        <IconButton label="缩小" size="sm" onClick={() => api.zoomBy(0.8)}>
-          <span className="text-base leading-none font-medium">−</span>
-        </IconButton>
-      </div>
 
-      <IconButton label="复位视角" size="lg" onClick={api.reset}>
-        <FitIcon />
-      </IconButton>
+        <IconButton label="定位：回到当前聚焦的地点" onClick={locate}>
+          <CrosshairIcon />
+        </IconButton>
+
+        <IconButton label="EX：只显示含挑战内容的地点" active={onlyEx} onClick={toggleEx}>
+          <BoxExIcon />
+        </IconButton>
+
+        <IconButton label="观测：显示或隐藏路线" active={showRoutes} onClick={toggleRoutes}>
+          <CastleIcon />
+        </IconButton>
+
+        <IconButton label="复位视角（快捷键 0）" large onClick={api.reset}>
+          <CollapseIcon />
+        </IconButton>
       </motion.div>
     </div>
   );

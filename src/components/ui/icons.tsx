@@ -14,58 +14,79 @@ const base = (props: IconProps) => ({
   ...props,
 });
 
-/** 返回 */
+/** 返回：粗描边圆头折线（对齐录屏左上角） */
 export const BackIcon = (props: IconProps) => (
-  <svg {...base(props)}>
+  <svg {...base(props)} strokeWidth={2.6}>
     <path d="M15 5l-7 7 7 7" />
   </svg>
 );
 
-/** 主页：几何线框房子 */
+/** 主页：实心房子（对齐录屏导航条右侧） */
 export const HomeIcon = (props: IconProps) => (
-  <svg {...base(props)}>
-    <path d="M3 11.5L12 4l9 7.5" />
-    <path d="M6 10.5V20h12v-9.5" />
-    <path d="M10 20v-5h4v5" />
+  <svg {...base(props)} stroke="none" fill="currentColor">
+    <path d="M12 3.2L2.8 11.4h2.9v8.4h4.6v-5h3.4v5h4.6v-8.4h2.9z" />
   </svg>
 );
 
-/** 侦察：旋翼 */
-export const RotorIcon = (props: IconProps) => (
-  <svg {...base(props)}>
-    <circle cx="12" cy="12" r="2" />
-    <path d="M12 10V4.5M12 14v5.5M10 12H4.5M14 12h5.5" />
-    <path d="M12 4.5l2.5 3M12 19.5l-2.5-3M4.5 12l3-2.5M19.5 12l-3 2.5" />
-  </svg>
-);
-
-/** 定位：四向汇聚箭头 */
-export const CrosshairIcon = (props: IconProps) => (
-  <svg {...base(props)}>
-    <path d="M12 3v5M12 21v-5M3 12h5M21 12h-5" />
-    <path d="M9.5 6.5L12 9l2.5-2.5M9.5 17.5L12 15l2.5 2.5M6.5 9.5L9 12l-2.5 2.5M17.5 9.5L15 12l2.5 2.5" />
-  </svg>
-);
-
-/** 观测：望远镜 */
+/** 侦察：双筒望远镜（按钮栈第 1 枚） */
 export const ScopeIcon = (props: IconProps) => (
-  <svg {...base(props)}>
-    <path d="M4 9h7l2 2v2l-2 2H4z" />
-    <path d="M20 9h-7l-2 2v2l2 2h7z" />
-    <path d="M9 15v2M15 15v2" />
+  <svg {...base(props)} stroke="none" fill="currentColor">
+    <path d="M2.5 9.2h6.2l1.9 1.7v2.2l-1.9 1.7H2.5z" />
+    <path d="M21.5 9.2h-6.2l-1.9 1.7v2.2l1.9 1.7h6.2z" />
+    <rect x="9.6" y="10.2" width="4.8" height="3.6" />
+    <rect x="5.2" y="14.8" width="3" height="2.6" />
+    <rect x="15.8" y="14.8" width="3" height="2.6" />
   </svg>
 );
 
-/** 复位视角 */
-export const FitIcon = (props: IconProps) => (
-  <svg {...base(props)}>
-    <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+/** 定位：四向对角箭头（按钮栈第 2 枚） */
+export const CrosshairIcon = (props: IconProps) => (
+  <svg {...base(props)} strokeWidth={2.6}>
+    <path d="M5.5 5.5l4.6 4.6M18.5 5.5l-4.6 4.6M5.5 18.5l4.6-4.6M18.5 18.5l-4.6-4.6" />
+    <path d="M5.5 10.2V5.5h4.7M18.5 10.2V5.5h-4.7M5.5 13.8v4.7h4.7M18.5 13.8v4.7h-4.7" />
   </svg>
 );
 
-/** 重播 */
+/** EX 筛选：箱子 + EX 字样（按钮栈第 3 枚） */
+export const BoxExIcon = (props: IconProps) => (
+  <svg {...base(props)} stroke="none" fill="currentColor">
+    <path d="M3 4.5h18v2.6H3z" />
+    <path d="M4.4 8h15.2v6.6H4.4z" />
+    <text
+      x="12"
+      y="21.4"
+      fontSize="7.4"
+      fontWeight="800"
+      fontStyle="italic"
+      textAnchor="middle"
+      fontFamily="var(--font-sans)"
+    >
+      EX
+    </text>
+  </svg>
+);
+
+/** 观测：城堡塔（按钮栈第 4 枚） */
+export const CastleIcon = (props: IconProps) => (
+  <svg {...base(props)} stroke="none" fill="currentColor">
+    <path
+      fillRule="evenodd"
+      d="M6.5 20.5V9.2H5V4.5h2.6v2h2.6v-2h1.6v2h1.6v-2h2.6v2H19V9.2h-1.5v11.3zm4.1-6.4h2.8v6.4h-2.8z"
+    />
+  </svg>
+);
+
+/** 复位视角：向下三角 + 底线（按钮栈底部大圆钮） */
+export const CollapseIcon = (props: IconProps) => (
+  <svg {...base(props)} stroke="none" fill="currentColor">
+    <path d="M6 7.5h12l-6 8.2z" />
+    <rect x="6" y="17.4" width="12" height="2.4" />
+  </svg>
+);
+
+/** 重播：粗描边环形箭头 */
 export const RefreshIcon = (props: IconProps) => (
-  <svg {...base(props)}>
+  <svg {...base(props)} strokeWidth={2.4}>
     <path d="M20 12a8 8 0 1 1-2.6-5.9" />
     <path d="M20 4v5h-5" />
   </svg>

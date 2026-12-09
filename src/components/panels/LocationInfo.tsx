@@ -18,7 +18,7 @@ export function LocationInfo({ node, onClose }: { node: LocationNode; onClose: (
       exit={{ opacity: 0, x: -28 }}
       transition={T.base}
       aria-live="polite"
-      className="pane-corner pointer-events-auto flex max-w-[min(30rem,calc(100vw-2rem))] items-start gap-3 border-l-2 border-white/70 bg-[rgba(8,10,13,0.9)] py-3 pr-3 pl-3"
+      className="pane-corner pointer-events-auto flex max-w-[min(30rem,calc(100vw-2rem))] items-start gap-3 border-l-2 border-white/70 bg-[rgba(8,10,13,0.8)] py-3 pr-3 pl-3"
     >
       {/* 菱形定位针 */}
       <span className="mt-0.5 grid h-10 w-10 shrink-0 rotate-45 place-items-center border border-white/70 bg-[rgba(255,255,255,0.06)]">
